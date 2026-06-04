@@ -1,0 +1,124 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
+@import "tailwindcss";
+
+:root {
+  /* 金融專業色調 */
+  --color-bg-dark: #1a1a2e;
+  --color-bg-medium: #16213e;
+  --color-bg-light: #0f3460;
+  --color-surface: #1e2a4a;
+
+  /* 螢幕 / 數據高亮 */
+  --color-screen-glow: #00ff88;
+  --color-warning: #ff6b6b;
+  --color-gold: #ffd93d;
+  --color-success: #4ade80;
+
+  /* UI 強調色 */
+  --color-accent-blue: #4fc3f7;
+  --color-accent-warm: #ffab40;
+
+  /* 像素風格 */
+  --pixel-size: 4px;
+  --pixel-border: 2px solid #000;
+  --pixel-shadow: 4px 4px 0 #000;
+
+  /* 狀態顏色 */
+  --status-busy: #00ff88;
+  --status-idle: #4fc3f7;
+  --status-alert: #ff6b6b;
+  --status-complete: #ffd93d;
+
+  /* 字體 */
+  --font-pixel: 'Press Start 2P', monospace;
+  --font-terminal: 'VT323', monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: var(--color-bg-dark);
+  color: #e0e0e0;
+  font-family: var(--font-terminal);
+}
+
+.pixel-border {
+  border: var(--pixel-border);
+  box-shadow: var(--pixel-shadow);
+}
+
+.pixel-glow {
+  box-shadow: 0 0 20px var(--color-screen-glow),
+              0 0 40px rgba(0, 255, 136, 0.3);
+}
+
+.text-pixel {
+  font-family: var(--font-pixel);
+  font-size: 8px;
+  letter-spacing: 1px;
+}
+
+.text-terminal {
+  font-family: var(--font-terminal);
+  font-size: 18px;
+  letter-spacing: 1px;
+}
+
+/* 動畫 */
+@keyframes pulse-glow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes blink {
+  0%, 50%, 100% { opacity: 1; }
+  25%, 75% { opacity: 0; }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-blink {
+  animation: blink 1s step-end infinite;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-bg-light);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-accent-blue);
+}
+
+/* Selection */
+::selection {
+  background: var(--color-accent-blue);
+  color: var(--color-bg-dark);
+}
